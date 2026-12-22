@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raja — File Manager for Linux</title>
+<style>
+  :root {
+    --bg: #1e1e2e; --bg2: #262637; --card: #2a2a3c; --text: #e6e6f0;
+    --muted: #a0a0b8; --accent: #8b9dff; --border: #3a3a52;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.65; }
+  header { background: linear-gradient(135deg, #2b3a67, #4a3b78);
+           padding: 3rem 1.5rem 2.5rem; text-align: center; }
+  header h1 { font-size: 2.6rem; letter-spacing: .5px; }
+  header p { color: #cfd3ff; margin-top: .4rem; font-size: 1.1rem; }
+  .lang-switch { position: absolute; top: 1rem; right: 1rem; display: flex; gap: .4rem; }
+  .lang-switch button {
+    background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25);
+    padding: .35rem .9rem; border-radius: 999px; cursor: pointer; font-size: .9rem;
+  }
+  .lang-switch button.active { background: #fff; color: #2b3a67; font-weight: 600; }
+  nav { background: var(--bg2); border-bottom: 1px solid var(--border);
+        padding: .8rem 1.5rem; position: sticky; top: 0; z-index: 10;
+        display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+  nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  nav a:hover { color: var(--accent); }
+  main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  section { margin-bottom: 3rem; }
+  h2 { font-size: 1.6rem; margin-bottom: 1rem; padding-bottom: .4rem;
+       border-bottom: 2px solid var(--border); }
+  h3 { font-size: 1.15rem; margin: 1.4rem 0 .5rem; color: var(--accent); }
+  p, li { color: var(--text); }
+  ul, ol { padding-left: 1.5rem; margin: .6rem 0; }
+  li { margin: .25rem 0; }
+  code { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px;
+         padding: .1em .4em; font-family: "SF Mono", Consolas, monospace; font-size: .9em; }
+  pre { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+        padding: 1rem 1.2rem; overflow-x: auto; margin: .8rem 0; }
+  pre code { background: none; border: none; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .8rem; text-align: left; }
+  th { background: var(--bg2); }
+  tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+          padding: 1rem 1.2rem; margin: .8rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .grid .card h3 { margin-top: 0; }
+  .badge { display: inline-block; background: var(--accent); color: #1e1e2e;
+           font-weight: 700; font-size: .75rem; padding: .15rem .6rem;
+           border-radius: 999px; vertical-align: middle; margin-left: .5rem; }
+  footer { text-align: center; color: var(--muted); padding: 2rem; font-size: .9rem;
+           border-top: 1px solid var(--border); }
+  footer a { color: var(--accent); }
+  [data-lang] { display: none; }
+  [data-lang].active { display: block; }
+  @media (max-width: 640px) { header h1 { font-size: 2rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lang-switch">
+    <button id="btn-en" onclick="setLang('en')">English</button>
+    <button id="btn-pt" onclick="setLang('pt')">Português</button>
+  </div>
+  <h1>Raja</h1>
+  <p data-lang="en">A fast, keyboard-friendly file manager for Linux — written in Rust</p>
+  <p data-lang="pt">Um gerenciador de arquivos rápido e prático para Linux — escrito em Rust</p>
+</header>
+
+<nav>
+  <a href="#features" data-i18n="nav.features">Features</a>
+  <a href="#views" data-i18n="nav.views">Views</a>
+  <a href="#devices" data-i18n="nav.devices">Devices</a>
+  <a href="#shortcuts" data-i18n="nav.shortcuts">Shortcuts</a>
+  <a href="#install" data-i18n="nav.install">Install</a>
+  <a href="#config" data-i18n="nav.config">Configuration</a>
+  <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
+  <a href="#i18n" data-i18n="nav.i18n">Languages</a>
+  <a href="#about" data-i18n="nav.about">About</a>
+</nav>
+
+<main>
+
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <h2 data-i18n="features.title">Features</h2>
+  <div class="grid">
+    <div class="card" data-lang="en">
+      <h3>Tabs &amp; navigation</h3>
+      <ul>
+        <li>Multiple tabs with reorderable labels (<code>Ctrl+T</code>, <code>Ctrl+W</code>)</li>
+        <li>Expandable sidebar trees: Personal (home), Locations, Bookmarks, Devices</li>
+        <li>Location bar — breadcrumb buttons or pencil-toggled path editing</li>
+        <li>Back/forward history and type-to-select</li>
+      </ul>
+    </div>
+    <div class="card" data-lang="pt">
+      <h3>Abas e navegação</h3>
+      <ul>
+        <li>Múltiplas abas com reordenação (<code>Ctrl+T</code>, <code>Ctrl+W</code>)</li>
+        <li>Árvores expansíveis na barra lateral: Personal, Localizações, Marcadores, Dispositivos</li>
+        <li>Barra de endereço — botões de breadcrumb ou edição de caminho com lápis</li>
+        <li>Histórico voltar/avançar e seleção digitando</li>
+      </ul>
+    </div>
+    <div class="card" data-lang="en">
+      <h3>Views &amp; files</h3>
+      <ul>
+        <li>Icons, Compact, List and Devices views</li>
+        <li>Sort by name/size/date/type, folders-first option</li>
+        <li>Lasso (rubber-band) selection in grid views</li>
+        <li>Two panes (<code>F3</code>) — a second notebook with independent tabs; copy/move between panes</li>
+        <li>Inline rename (<code>F2</code>), Open With…, copy/cut/paste, drag &amp; drop</li>
+      </ul>
+    </div>
+    <div class="card" data-lang="pt">
+      <h3>Visões e arquivos</h3>
+      <ul>
+        <li>Modos Ícones, Compacta, Lista e Dispositivos</li>
+        <li>Ordenação por nome/tamanho/data/tipo, opção pastas primeiro</li>
+        <li>Seleção com laço (rubber-band) nas grades</li>
+        <li>Dois painéis (<code>F3</code>) — um segundo notebook com abas independentes; copiar/mover entre painéis</li>
+        <li>Renomear inline (<code>F2</code>), Abrir com…, copiar/recortar/colar, drag &amp; drop</li>
+      </ul>
+    </div>
+    <div class="card" data-lang="en">
+      <h3>Devices &amp; network</h3>
+      <ul>
+        <li>Mounted volumes, removable media and unmounted devices</li>
+        <li>Mount, unlock encrypted devices, eject, safe remove</li>
+        <li>SFTP/SSH remote folders</li>
+        <li>Trash with "Empty Trash"</li>
+      </ul>
+    </div>
+    <div class="card" data-lang="pt">
+      <h3>Dispositivos e rede</h3>
+      <ul>
+        <li>Volumes montados, mídia removível e dispositivos não montados</li>
+        <li>Montar, desbloquear criptografados, ejetar, remoção segura</li>
+        <li>Pastas remotas via SFTP/SSH</li>
+        <li>Lixeira com "Esvaziar lixeira"</li>
+      </ul>
+    </div>
+    <div class="card" data-lang="en">
+      <h3>Preview, search &amp; i18n</h3>
+      <ul>
+        <li>Hover image preview docked on the opposite side</li>
+        <li>Floating recursive search bar (<code>Ctrl+F</code>)</li>
+        <li>English, Português and Español — switch in Preferences</li>
+        <li>Light/dark theme, icon size, sidebar sections prefs</li>
+      </ul>
+    </div>
+    <div class="card" data-lang="pt">
+      <h3>Preview, busca e idiomas</h3>
+      <ul>
+        <li>Preview de imagem ao passar o mouse, sem reflow</li>
+        <li>Barra de busca flutuante recursiva (<code>Ctrl+F</code>)</li>
+        <li>English, Português e Español — troca nas Preferências</li>
+        <li>Tema claro/escuro, tamanho de ícone, seções da lateral</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIEWS ============ -->
+<section id="views">
+  <h2 data-i18n="views.title">Views</h2>
+  <p data-lang="en">Four view modes cover every workflow: <strong>Icons</strong> for visual browsing, <strong>Compact</strong> for dense icon lists, <strong>List</strong> for details (name, size, date, type), and <strong>Devices</strong> for managing drives. The toolbar button cycles through them; <code>Ctrl+1</code>–<code>Ctrl+4</code> jump directly.</p>
+  <p data-lang="pt">Quatro modos de visualização cobrem todos os usos: <strong>Ícones</strong> para navegação visual, <strong>Compacta</strong> para listas densas de ícones, <strong>Lista</strong> para detalhes (nome, tamanho, data, tipo) e <strong>Dispositivos</strong> para gerenciar unidades. O botão da barra alterna entre eles; <code>Ctrl+1</code>–<code>Ctrl+4</code> vão direto.</p>
+</section>
+
+<!-- ============ DEVICES ============ -->
+<section id="devices">
+  <h2 data-i18n="devices.title">Devices &amp; Network</h2>
+  <p data-lang="en">Raja talks to <code>udisks2</code>/<code>gio</code> to detect block devices. Mounted volumes appear in the sidebar and Locations tree; unmounted partitions and encrypted volumes show up so you can mount or unlock them. Right-click a device for mount, unlock, eject and safe-remove. "Connect to server" opens an SFTP/SSH browser.</p>
+  <p data-lang="pt">O Raja usa <code>udisks2</code>/<code>gio</code> para detectar dispositivos de bloco. Volumes montados aparecem na barra lateral e na árvore de Localizações; partições desmontadas e volumes criptografados aparecem para você montar ou desbloquear. Clique com o botão direito para montar, desbloquear, ejetar e remoção segura. "Conectar a servidor" abre um navegador SFTP/SSH.</p>
+</section>
+
+<!-- ============ SHORTCUTS ============ -->
+<section id="shortcuts">
+  <h2 data-i18n="shortcuts.title">Keyboard Shortcuts</h2>
+  <table>
+    <tr><th data-i18n="sc.key">Key</th><th data-i18n="sc.action">Action</th></tr>
+    <tr><td><code>Ctrl+T</code> / <code>Ctrl+W</code></td><td data-i18n="sc.newtab">New / close tab</td></tr>
+    <tr><td><code>F3</code></td><td data-i18n="sc.split">Toggle second pane</td></tr>
+    <tr><td><code>Alt+← / → / ↑</code></td><td data-i18n="sc.history">Back / forward / up</td></tr>
+    <tr><td><code>Ctrl+L</code></td><td data-i18n="sc.location">Edit location</td></tr>
+    <tr><td><code>Ctrl+F</code></td><td data-i18n="sc.search">Search</td></tr>
+    <tr><td><code>Ctrl+D</code></td><td data-i18n="sc.bookmark">Add bookmark</td></tr>
+    <tr><td><code>Ctrl+R</code> / <code>F5</code></td><td data-i18n="sc.refresh">Refresh</td></tr>
+    <tr><td><code>F2</code></td><td data-i18n="sc.rename">Rename (inline)</td></tr>
+    <tr><td><code>Delete</code> / <code>Shift+Delete</code></td><td data-i18n="sc.delete">Trash / delete permanently</td></tr>
+    <tr><td><code>Ctrl+N</code> / <code>Ctrl+Shift+N</code></td><td data-i18n="sc.new">New folder / file</td></tr>
+    <tr><td><code>Ctrl+C/X/V</code></td><td data-i18n="sc.clipboard">Copy / cut / paste</td></tr>
+    <tr><td><code>Ctrl+A</code></td><td data-i18n="sc.selectall">Select all</td></tr>
+    <tr><td><code>Ctrl+1–4</code></td><td data-i18n="sc.views">Icons / Compact / List / Devices</td></tr>
+    <tr><td><code>Ctrl</code> + scroll / <code>Ctrl</code> <code>+</code> <code>-</code> <code>0</code></td><td data-i18n="sc.zoom">Icon zoom in / out / reset</td></tr>
+    <tr><td><code>Ctrl+H</code> / <code>Ctrl+B</code></td><td data-i18n="sc.hidden">Hidden files / sidebar</td></tr>
+    <tr><td><code>Ctrl+,</code></td><td data-i18n="sc.prefs">Preferences</td></tr>
+    <tr><td><code>Enter</code></td><td data-i18n="sc.open">Open</td></tr>
+  </table>
+</section>
+
+<!-- ============ INSTALL ============ -->
+<section id="install">
+  <h2 data-i18n="install.title">Installation &amp; Building</h2>
+  <h3 data-i18n="install.req">Requirements</h3>
+  <ul>
+    <li data-lang="en">Linux with <strong>GTK 4.10+</strong> and <strong>libadwaita 1.5+</strong></li>
+    <li data-lang="pt">Linux com <strong>GTK 4.10+</strong> e <strong>libadwaita 1.5+</strong></li>
+    <li data-lang="en">Rust toolchain (edition 2021)</li>
+    <li data-lang="pt">Toolchain Rust (edição 2021)</li>
+    <li data-lang="en"><code>udisks2</code> for mounting devices (preinstalled on most desktops)</li>
+    <li data-lang="pt"><code>udisks2</code> para montar dispositivos (já vem na maioria dos desktops)</li>
+  </ul>
+  <h3 data-i18n="install.build">Build from source</h3>
+  <pre><code>git clone https://github.com/alexpseletr/raja.git
+cd raja
+cargo build --release
+./target/release/raja</code></pre>
+  <h3 data-i18n="install.deps">System dependencies</h3>
+  <table>
+    <tr><th data-i18n="t.distro">Distro</th><th data-i18n="t.packages">Packages</th></tr>
+    <tr><td>Arch</td><td><code>gtk4 libadwaita</code></td></tr>
+    <tr><td>Debian/Ubuntu</td><td><code>libgtk-4-dev libadwaita-1-dev</code></td></tr>
+    <tr><td>Fedora</td><td><code>gtk4-devel libadwaita-devel</code></td></tr>
+    <tr><td>openSUSE</td><td><code>gtk4-devel libadwaita-devel</code></td></tr>
+  </table>
+  <h3 data-i18n="install.test">Tests</h3>
+  <pre><code>cargo test</code></pre>
+</section>
+
+<!-- ============ CONFIG ============ -->
+<section id="config">
+  <h2 data-i18n="config.title">Configuration</h2>
+  <p data-lang="en">Settings live in <code>~/.config/raja/config.json</code> (created on first run). Configs from the previous app name (<code>~/.config/remo</code>) are migrated automatically. Preferences cover view mode, icon size, columns, sorting, hidden files, single-click open, permanent delete, previews, sidebar sections, theme and language. The app always starts in your home directory.</p>
+  <p data-lang="pt">As configurações ficam em <code>~/.config/raja/config.json</code> (criado no primeiro uso). Configs do nome anterior do app (<code>~/.config/remo</code>) são migradas automaticamente. As preferências cobrem modo de exibição, tamanho de ícone, colunas, ordenação, arquivos ocultos, abrir com um clique, exclusão permanente, previews, seções da lateral, tema e idioma. O app sempre inicia na sua pasta pessoal.</p>
+  <h3 data-i18n="config.env">Environment variables</h3>
+  <ul>
+    <li><code>RAJA_LANG</code> — force UI language (<code>en</code>, <code>pt</code>, <code>es</code>)</li>
+    <li><code>REMO_LANG</code> — legacy alias, still honored</li>
+    <li data-lang="en">Otherwise auto-detected from the system locale, falling back to English</li>
+    <li data-lang="pt">Caso contrário, detectado pelo idioma do sistema, com fallback para inglês</li>
+  </ul>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section id="architecture">
+  <h2 data-i18n="arch.title">Architecture</h2>
+  <p data-lang="en">Single Rust binary built on <strong>GTK4 + libadwaita</strong>. No runtime downloads — every icon comes from the system icon theme.</p>
+  <p data-lang="pt">Binário único em Rust sobre <strong>GTK4 + libadwaita</strong>. Sem downloads em runtime — todos os ícones vêm do tema de ícones do sistema.</p>
+  <pre><code>src/
+├── main.rs       GTK app entry point, CSS, registration
+├── window.rs     Main window: toolbar, sidebar, menus, tabs, shortcuts
+├── tab.rs        Per-tab state: views, sorting, search, drag &amp; drop,
+│                 devices view, preview, inline rename
+├── model.rs      Directory listing, file metadata, file operations
+├── devices.rs    Block-device discovery, mount/unlock/eject/safe-remove
+├── config.rs     Persisted preferences (~/.config/raja/config.json)
+└── i18n.rs       Language detection and string lookup
+i18n/             Translation tables (en.json, pt.json, es.json)</code></pre>
+  <ul>
+    <li data-lang="en">The window owns up to two <code>Pane</code>s — left/right <code>GtkNotebook</code>s toggled with <code>F3</code>. Each pane holds independent <code>Tab</code> objects (<code>Shared</code>: directory, history, entries, clipboard, search, pane index); the last-clicked pane receives actions.</li>
+    <li data-lang="pt">A janela tem até dois <code>Pane</code>s — <code>GtkNotebook</code>s à esquerda/direita alternados com <code>F3</code>. Cada painel tem <code>Tab</code>s independentes (<code>Shared</code>: diretório, histórico, itens, área de transferência, busca, índice do painel); o último painel clicado recebe as ações.</li>
+    <li data-lang="en">Grid views use <code>GtkGridView</code>; list view uses <code>GtkListBox</code>; sidebars use <code>GtkTreeView</code> with lazy loading.</li>
+    <li data-lang="pt">Grades usam <code>GtkGridView</code>; a lista usa <code>GtkListBox</code>; as laterais usam <code>GtkTreeView</code> com carregamento lazy.</li>
+    <li data-lang="en">Device operations shell out to <code>udisksctl</code>/<code>gio</code>.</li>
+    <li data-lang="pt">Operações de dispositivo usam <code>udisksctl</code>/<code>gio</code>.</li>
+  </ul>
+</section>
+
+<!-- ============ I18N ============ -->
+<section id="i18n">
+  <h2 data-i18n="i18n.title">Languages &amp; Translations</h2>
+  <p data-lang="en">The UI ships in English, Português and Español. Pick a language in <em>Preferences</em> or set <code>RAJA_LANG</code>. Missing keys fall back to English automatically.</p>
+  <p data-lang="pt">A interface vem em English, Português e Español. Escolha o idioma em <em>Preferências</em> ou defina <code>RAJA_LANG</code>. Chaves ausentes caem para inglês automaticamente.</p>
+  <h3 data-i18n="i18n.add">Adding a language</h3>
+  <ol>
+    <li data-lang="en">Copy <code>i18n/en.json</code> to <code>i18n/&lt;code&gt;.json</code></li>
+    <li data-lang="pt">Copie <code>i18n/en.json</code> para <code>i18n/&lt;code&gt;.json</code></li>
+    <li data-lang="en">Translate the values (keys stay in English)</li>
+    <li data-lang="pt">Traduza os valores (as chaves continuam em inglês)</li>
+    <li data-lang="en">Register the language in <code>src/i18n.rs</code></li>
+    <li data-lang="pt">Registre o idioma em <code>src/i18n.rs</code></li>
+  </ol>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <h2 data-i18n="about.title">About</h2>
+  <div class="card">
+    <p><strong data-i18n="about.dev">Developed by Alex Pereira Silva</strong></p>
+    <p><a href="https://github.com/alexpseletr" style="color:var(--accent)">github.com/alexpseletr</a></p>
+    <p style="margin-top:.6rem;color:var(--muted)" data-lang="en">Raja — a fast, keyboard-friendly file manager for Linux, written in Rust with GTK4 and libadwaita.</p>
+    <p style="margin-top:.6rem;color:var(--muted)" data-lang="pt">Raja — um gerenciador de arquivos rápido e prático para Linux, escrito em Rust com GTK4 e libadwaita.</p>
+    <p style="margin-top:.8rem"><a href="https://github.com/alexpseletr/raja" style="color:var(--accent)">Source code &amp; issues</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span data-lang="en">Raja — GPL-style free software for Linux desktops.</span>
+  <span data-lang="pt">Raja — software livre para desktops Linux.</span>
+  · <a href="https://github.com/alexpseletr">alexpseletr</a>
+</footer>
+
+<script>
+const I18N = {
+  en: {
+    "nav.features":"Features","nav.views":"Views","nav.devices":"Devices",
+    "nav.shortcuts":"Shortcuts","nav.install":"Install","nav.config":"Configuration",
+    "nav.architecture":"Architecture","nav.i18n":"Languages","nav.about":"About",
+    "features.title":"Features","views.title":"Views",
+    "devices.title":"Devices & Network","shortcuts.title":"Keyboard Shortcuts",
+    "install.title":"Installation & Building","install.req":"Requirements",
+    "install.build":"Build from source","install.deps":"System dependencies",
+    "install.test":"Tests","config.title":"Configuration","config.env":"Environment variables",
+    "arch.title":"Architecture","i18n.title":"Languages & Translations",
+    "i18n.add":"Adding a language","about.title":"About","about.dev":"Developed by Alex Pereira Silva",
+    "sc.key":"Key","sc.action":"Action","sc.newtab":"New / close tab",
+    "sc.split":"Toggle second pane","sc.history":"Back / forward / up",
+    "sc.location":"Edit location","sc.search":"Search","sc.bookmark":"Add bookmark",
+    "sc.refresh":"Refresh","sc.rename":"Rename (inline)",
+    "sc.delete":"Trash / delete permanently","sc.new":"New folder / file",
+    "sc.clipboard":"Copy / cut / paste","sc.selectall":"Select all",
+    "sc.views":"Icons / Compact / List / Devices","sc.hidden":"Hidden files / sidebar",
+    "sc.zoom":"Icon zoom in / out / reset",
+    "sc.prefs":"Preferences","sc.open":"Open",
+    "t.distro":"Distro","t.packages":"Packages"
+  },
+  pt: {
+    "nav.features":"Recursos","nav.views":"Visões","nav.devices":"Dispositivos",
+    "nav.shortcuts":"Atalhos","nav.install":"Instalação","nav.config":"Configuração",
+    "nav.architecture":"Arquitetura","nav.i18n":"Idiomas","nav.about":"Sobre",
+    "features.title":"Recursos","views.title":"Visões",
+    "devices.title":"Dispositivos e Rede","shortcuts.title":"Atalhos de Teclado",
+    "install.title":"Instalação e Compilação","install.req":"Requisitos",
+    "install.build":"Compilar do código-fonte","install.deps":"Dependências do sistema",
+    "install.test":"Testes","config.title":"Configuração","config.env":"Variáveis de ambiente",
+    "arch.title":"Arquitetura","i18n.title":"Idiomas e Traduções",
+    "i18n.add":"Adicionar um idioma","about.title":"Sobre","about.dev":"Desenvolvido por Alex Pereira Silva",
+    "sc.key":"Tecla","sc.action":"Ação","sc.newtab":"Nova / fechar aba",
+    "sc.split":"Alternar segundo painel","sc.history":"Voltar / avançar / subir",
+    "sc.location":"Editar localização","sc.search":"Buscar","sc.bookmark":"Adicionar marcador",
+    "sc.refresh":"Atualizar","sc.rename":"Renomear (inline)",
+    "sc.delete":"Lixeira / excluir permanentemente","sc.new":"Nova pasta / arquivo",
+    "sc.clipboard":"Copiar / recortar / colar","sc.selectall":"Selecionar tudo",
+    "sc.views":"Ícones / Compacta / Lista / Dispositivos","sc.hidden":"Ocultos / barra lateral",
+    "sc.zoom":"Zoom dos ícones + / − / resetar",
+    "sc.prefs":"Preferências","sc.open":"Abrir",
+    "t.distro":"Distro","t.packages":"Pacotes"
+  }
+};
+function setLang(l) {
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.classList.toggle('active', el.dataset.lang === l);
+  });
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = I18N[l][el.dataset.i18n] || el.textContent;
+  });
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.getElementById('btn-pt').classList.toggle('active', l === 'pt');
+  try { localStorage.setItem('raja-lang', l); } catch(e) {}
+}
+const saved = (() => { try { return localStorage.getItem('raja-lang'); } catch(e) { return null; } })();
+setLang(saved === 'pt' ? 'pt' : 'en');
+</script>
+</body>
+</html>
