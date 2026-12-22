@@ -51,6 +51,11 @@
   .badge { display: inline-block; background: var(--accent); color: #1e1e2e;
            font-weight: 700; font-size: .75rem; padding: .15rem .6rem;
            border-radius: 999px; vertical-align: middle; margin-left: .5rem; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; display: block; border-radius: 10px;
+               border: 1px solid var(--border); }
+  .shots figcaption { color: var(--muted); font-size: .85rem; text-align: center; margin-top: .45rem; }
   footer { text-align: center; color: var(--muted); padding: 2rem; font-size: .9rem;
            border-top: 1px solid var(--border); }
   footer a { color: var(--accent); }
@@ -73,6 +78,7 @@
 
 <nav>
   <a href="#features" data-i18n="nav.features">Features</a>
+  <a href="#screenshots" data-i18n="nav.shots">Screenshots</a>
   <a href="#views" data-i18n="nav.views">Views</a>
   <a href="#devices" data-i18n="nav.devices">Devices</a>
   <a href="#shortcuts" data-i18n="nav.shortcuts">Shortcuts</a>
@@ -163,6 +169,43 @@
         <li>Tema claro/escuro, tamanho de ícone, seções da lateral</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- ============ SCREENSHOTS ============ -->
+<section id="screenshots">
+  <h2 data-i18n="shots.title">Screenshots</h2>
+  <div class="shots">
+    <figure>
+      <img src="screenshots/main-window.png" alt="Raja main window" loading="lazy">
+      <figcaption data-lang="en">Main window — icon view with the navigation sidebar</figcaption>
+      <figcaption data-lang="pt">Janela principal — visão de ícones com a barra lateral</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/sidebar-navigation.png" alt="Sidebar trees" loading="lazy">
+      <figcaption data-lang="en">Expandable sidebar trees (Personal, Locations, Devices)</figcaption>
+      <figcaption data-lang="pt">Árvores expansíveis na barra lateral (Pessoal, Localizações, Dispositivos)</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/location-bar.png" alt="Location bar" loading="lazy">
+      <figcaption data-lang="en">Breadcrumb location bar</figcaption>
+      <figcaption data-lang="pt">Barra de endereço com breadcrumbs</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/compact-view.png" alt="Compact view" loading="lazy">
+      <figcaption data-lang="en">Compact view</figcaption>
+      <figcaption data-lang="pt">Visão compacta</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/list-view.png" alt="List view" loading="lazy">
+      <figcaption data-lang="en">List view with details</figcaption>
+      <figcaption data-lang="pt">Visão em lista com detalhes</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/english-ui.png" alt="English UI" loading="lazy">
+      <figcaption data-lang="en">English interface</figcaption>
+      <figcaption data-lang="pt">Interface em inglês</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -304,18 +347,18 @@ i18n/             Translation tables (en.json, pt.json, es.json)</code></pre>
 </main>
 
 <footer>
-  <span data-lang="en">Raja — GPL-style free software for Linux desktops.</span>
-  <span data-lang="pt">Raja — software livre para desktops Linux.</span>
+  <span data-lang="en">Raja — free software for Linux desktops, licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html" style="color:var(--accent)">GPL-3.0</a>.</span>
+  <span data-lang="pt">Raja — software livre para desktops Linux, licenciado sob <a href="https://www.gnu.org/licenses/gpl-3.0.html" style="color:var(--accent)">GPL-3.0</a>.</span>
   · <a href="https://github.com/alexpseletr">alexpseletr</a>
 </footer>
 
 <script>
 const I18N = {
   en: {
-    "nav.features":"Features","nav.views":"Views","nav.devices":"Devices",
+    "nav.features":"Features","nav.shots":"Screenshots","nav.views":"Views","nav.devices":"Devices",
     "nav.shortcuts":"Shortcuts","nav.install":"Install","nav.config":"Configuration",
     "nav.architecture":"Architecture","nav.i18n":"Languages","nav.about":"About",
-    "features.title":"Features","views.title":"Views",
+    "features.title":"Features","shots.title":"Screenshots","views.title":"Views",
     "devices.title":"Devices & Network","shortcuts.title":"Keyboard Shortcuts",
     "install.title":"Installation & Building","install.req":"Requirements",
     "install.build":"Build from source","install.deps":"System dependencies",
@@ -334,10 +377,10 @@ const I18N = {
     "t.distro":"Distro","t.packages":"Packages"
   },
   pt: {
-    "nav.features":"Recursos","nav.views":"Visões","nav.devices":"Dispositivos",
+    "nav.features":"Recursos","nav.shots":"Capturas de tela","nav.views":"Visões","nav.devices":"Dispositivos",
     "nav.shortcuts":"Atalhos","nav.install":"Instalação","nav.config":"Configuração",
     "nav.architecture":"Arquitetura","nav.i18n":"Idiomas","nav.about":"Sobre",
-    "features.title":"Recursos","views.title":"Visões",
+    "features.title":"Recursos","shots.title":"Capturas de tela","views.title":"Visões",
     "devices.title":"Dispositivos e Rede","shortcuts.title":"Atalhos de Teclado",
     "install.title":"Instalação e Compilação","install.req":"Requisitos",
     "install.build":"Compilar do código-fonte","install.deps":"Dependências do sistema",

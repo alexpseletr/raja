@@ -10,7 +10,7 @@ keyboard navigation. Available in English, Portuguese and Spanish.
 
 - **Author:** Alex Pereira Silva
 - **Website:** <https://github.com/alexpseletr>
-- **License:** not yet licensed (all rights reserved)
+- **License:** GPL-3.0-only
 
 ---
 
@@ -82,6 +82,29 @@ keyboard navigation. Available in English, Portuguese and Spanish.
   English).
 
 ---
+
+## Screenshots
+
+### Main window
+
+![Main window](docs/screenshots/main-window.png)
+
+### Sidebar navigation
+
+![Sidebar navigation](docs/screenshots/sidebar-navigation.png)
+
+### Location bar
+
+![Location bar](docs/screenshots/location-bar.png)
+
+### Views (list, compact and icons)
+
+![List view](docs/screenshots/list-view.png)
+![Compact view](docs/screenshots/compact-view.png)
+
+### English UI
+
+![English UI](docs/screenshots/english-ui.png)
 
 ## Requirements
 
@@ -209,5 +232,5 @@ and can be published with GitHub Pages (Settings → Pages → `/docs`).
 
 ## License
 
-This project is currently unlicensed — all rights reserved.
-Contact the author at <https://github.com/alexpseletr> for licensing.
+This project is licensed under the **GNU General Public License v3.0**
+(see [LICENSE](LICENSE)).
